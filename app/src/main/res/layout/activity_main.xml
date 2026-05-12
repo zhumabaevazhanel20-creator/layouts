@@ -1,19 +1,64 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MainActivity">
+    android:orientation="vertical">
 
-    <TextView
-        android:layout_width="wrap_content"
+    <!-- ScrollView - занимает всё свободное место -->
+    <ScrollView
+        android:id="@+id/scroll_view"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="@dimen/padding_medium">
+
+        <!-- Вертикальный контейнер для сообщений -->
+        <LinearLayout
+            android:id="@+id/chat_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Пример сообщения для демонстрации -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Добро пожаловать в чат!"
+                android:textSize="@dimen/text_size_body"
+                android:layout_marginBottom="@dimen/padding_small"/>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <!-- Нижняя панель: поле ввода + кнопка -->
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Hello World!"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:orientation="horizontal"
+        android:padding="@dimen/padding_medium"
+        android:background="#f0f0f0">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <!-- Поле ввода (растягивается на всё свободное место) -->
+        <EditText
+            android:id="@+id/et_message"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/input_height"
+            android:layout_weight="1"
+            android:hint="Введите сообщение..."
+            android:padding="@dimen/padding_small"
+            android:textSize="@dimen/text_size_body"
+            android:background="@android:drawable/editbox_background"/>
+
+        <!-- Кнопка (фиксированная ширина) -->
+        <Button
+            android:id="@+id/btn_send"
+            android:layout_width="@dimen/button_width"
+            android:layout_height="@dimen/input_height"
+            android:layout_marginStart="@dimen/padding_small"
+            android:text="Отправить"
+            android:textSize="@dimen/text_size_button"/>
+
+    </LinearLayout>
+
+</LinearLayout>
