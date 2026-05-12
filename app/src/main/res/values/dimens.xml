@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Высота кнопки и поля ввода -->
+    <dimen name="input_height">56dp</dimen>
+
+    <!-- Ширина кнопки -->
+    <dimen name="button_width">100dp</dimen>
+
+    <!-- Отступы -->
+    <dimen name="padding_small">8dp</dimen>
+    <dimen name="padding_medium">16dp</dimen>
+
+    <!-- Размеры текста -->
+    <dimen name="text_size_body">16sp</dimen>
+    <dimen name="text_size_button">18sp</dimen>
+</resources>
